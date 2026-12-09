@@ -39,7 +39,7 @@
 
 /* Entrada */
 .auth-wrap { min-height: 100vh; display: grid; grid-template-columns: 1.1fr 1fr; }
-.auth-art { position: relative; overflow: hidden; background: linear-gradient(150deg, var(--primary) 0%, var(--primary-strong) 55%, var(--accent) 140%); color: var(--primary-contrast); padding: 48px; display: flex; flex-direction: column; justify-content: space-between; }
+.auth-art { position: relative; overflow: hidden; background: radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--accent) 70%, transparent) 0%, transparent 60%), radial-gradient(90% 70% at 0% 100%, color-mix(in srgb, var(--primary-strong) 90%, #000 10%) 0%, transparent 70%), linear-gradient(160deg, var(--primary) 0%, var(--primary-strong) 100%); color: var(--primary-contrast); padding: 48px; display: flex; flex-direction: column; justify-content: space-between; }
 .auth-art::before, .auth-art::after { content: ''; position: absolute; border-radius: 50%; background: rgb(255 255 255 / .08); }
 .auth-art::before { width: 520px; height: 520px; right: -160px; top: -120px; }
 .auth-art::after { width: 340px; height: 340px; left: -120px; bottom: -100px; }

@@ -5,6 +5,7 @@ import { api } from '../lib/api'
 import { Page, Card, Field, Input, Segmented, Button, Switch, Progress, toast, intenta, confirmar } from '../ui'
 
 export const PALETTES = [
+  { id: 'indigo', name: 'Índigo', desc: 'Índigo y azul cielo, limpia y actual', light: ['#f6f7fb', '#4f46e5', '#0ea5e9', '#11131c'], dark: ['#0b0c12', '#8b87ff', '#38bdf8', '#eceef6'] },
   { id: 'salvia', name: 'Salvia', desc: 'Verde salvia y terracota, cálida y tranquila', light: ['#f4f3ee', '#4b7a5a', '#d0805a', '#1d2a22'], dark: ['#121714', '#7fb08d', '#e29a75', '#e9efe9'] },
   { id: 'oceano', name: 'Océano', desc: 'Azul petróleo con un toque mandarina', light: ['#f1f5f8', '#1d6e8c', '#ef9f4f', '#0f2230'], dark: ['#0c141b', '#5db3d3', '#f3b06b', '#e6eef4'] },
   { id: 'terracota', name: 'Terracota', desc: 'Arcilla mediterránea y verde agua', light: ['#f8f3ee', '#b0533a', '#3a7d72', '#2b1d17'], dark: ['#17110e', '#e0876c', '#6cb5a8', '#f3e9e3'] },

@@ -29,7 +29,7 @@ function Themed() {
   const s = useSession()
   useEffect(() => {
     const saved = JSON.parse(localStorage.getItem('colhogar-theme') || '{}') as { palette?: string; mode?: string }
-    const palette = s.me?.palette ?? saved.palette ?? 'salvia'
+    const palette = s.me?.palette ?? saved.palette ?? 'indigo'
     const mode = s.me?.theme_mode ?? saved.mode ?? 'auto'
     applyTheme(palette, mode)
     const mq = window.matchMedia('(prefers-color-scheme: dark)')

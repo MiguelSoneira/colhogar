@@ -21,8 +21,8 @@ export function demoSeed(): Store {
   const s: Store = {
     households: [{ id: h, name: 'Nuestro hogar', invite_code: 'DEMO42', tmdb_api_key: null, created_at: now() }],
     profiles: [
-      { id: DEMO_ME, household_id: h, display_name: 'Miguel', color: '#2563eb', avatar_emoji: '🧔', palette: 'salvia', theme_mode: 'auto', holiday_region: 'guadalajara', works_office: true, created_at: now() },
-      { id: DEMO_PARTNER, household_id: h, display_name: 'Pareja', color: '#db2777', avatar_emoji: '👩', palette: 'salvia', theme_mode: 'auto', holiday_region: 'madrid', works_office: true, created_at: now() },
+      { id: DEMO_ME, household_id: h, display_name: 'Miguel', color: '#2563eb', avatar_emoji: '🧔', palette: 'indigo', theme_mode: 'auto', holiday_region: 'guadalajara', works_office: true, created_at: now() },
+      { id: DEMO_PARTNER, household_id: h, display_name: 'Pareja', color: '#db2777', avatar_emoji: '👩', palette: 'indigo', theme_mode: 'auto', holiday_region: 'madrid', works_office: true, created_at: now() },
     ],
     notifications: [], reminders: [], attachments: [],
     event_categories: [

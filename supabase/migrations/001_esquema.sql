@@ -19,7 +19,7 @@ create table public.profiles (
   display_name text not null default 'Yo',
   color text not null default '#2563eb',
   avatar_emoji text default '🙂',
-  palette text not null default 'salvia',
+  palette text not null default 'indigo',
   theme_mode text not null default 'auto' check (theme_mode in ('auto','claro','oscuro')),
   holiday_region text not null default 'madrid' check (holiday_region in ('madrid','guadalajara')),
   works_office boolean not null default true,
