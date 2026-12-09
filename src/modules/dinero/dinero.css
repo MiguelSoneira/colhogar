@@ -1,0 +1,83 @@
+/* Módulo Dinero */
+.din-toolbar { gap: 12px; flex-wrap: wrap; }
+.din-nav { display: inline-flex; align-items: center; gap: 2px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 2px; }
+.din-nav-label { min-width: 130px; text-align: center; font-weight: 700; text-transform: capitalize; font-size: .95rem; }
+.din-total { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2; }
+.din-total b { font-size: 1.35rem; letter-spacing: -0.01em; }
+.din-text { color: var(--text); }
+
+.din-stats { display: grid; gap: 12px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .din-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.din-stats .stat .val { font-size: 1.45rem; }
+@media (max-width: 420px) { .din-stats .stat .val { font-size: 1.2rem; } .din-stats .stat .lbl { font-size: .7rem; } }
+
+.din-two { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+@media (max-width: 900px) { .din-two { grid-template-columns: 1fr; } }
+
+.din-saldo { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: var(--primary-soft); color: var(--text); }
+.din-saldo > svg { color: var(--primary); flex-shrink: 0; }
+.din-saldo.ok { background: color-mix(in srgb, var(--success) 12%, transparent); }
+.din-saldo.ok > svg { color: var(--success); }
+
+.din-donut-wrap { display: flex; gap: 18px; align-items: center; }
+.din-donut { position: relative; width: 170px; height: 170px; flex-shrink: 0; }
+.din-donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
+.din-donut-center b { font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.din-catlist { max-height: 250px; overflow-y: auto; min-width: 0; }
+.din-catrow { display: flex; align-items: center; gap: 8px; padding: 6px 2px; border-bottom: 1px solid var(--border); font-size: .9rem; }
+.din-catrow:last-child { border-bottom: none; }
+@media (max-width: 560px) { .din-donut-wrap { flex-direction: column; align-items: stretch; } .din-donut { margin: 0 auto; } .din-catlist { max-height: none; } }
+
+.din-w-amt { min-width: 84px; text-align: right; font-variant-numeric: tabular-nums; }
+.din-bars { height: 260px; }
+@media (max-width: 560px) { .din-bars { height: 220px; } }
+.din-h4 { font-size: .76rem; text-transform: uppercase; letter-spacing: .05em; color: var(--text-3); font-weight: 700; display: flex; align-items: center; gap: 6px; margin: 0; }
+.din-top { display: flex; align-items: center; gap: 10px; font-size: .9rem; min-width: 0; }
+.din-rank { width: 18px; text-align: center; font-weight: 800; color: var(--text-3); font-size: .85rem; }
+
+/* Facturas */
+.din-pending { border-color: color-mix(in srgb, var(--warning) 45%, var(--border)); }
+.din-bills-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+@media (max-width: 400px) { .din-bills-grid { grid-template-columns: 1fr; } }
+.din-supply { display: flex; flex-direction: column; gap: 14px; }
+.din-supply-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.din-supply-stats > div { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 10px; background: var(--surface-2); min-width: 0; }
+.din-supply-stats .lbl { font-size: .68rem; font-weight: 700; color: var(--text-3); text-transform: uppercase; letter-spacing: .04em; }
+.din-supply-stats b { font-size: 1.02rem; white-space: nowrap; }
+.din-supply-chart { height: 120px; margin: 0 -6px; }
+.din-legend { gap: 14px; }
+.din-legend i { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+.din-legend i.dash { background: repeating-linear-gradient(90deg, var(--text-3) 0 4px, transparent 4px 7px); }
+.din-switch-cell { min-height: 42px; display: flex; align-items: center; }
+.din-attach-wait { display: flex; align-items: center; gap: 8px; padding: 12px; border: 1px dashed var(--border); border-radius: 12px; color: var(--text-3); font-size: .88rem; }
+
+/* Gastos */
+.din-filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.din-search { flex: 1 1 220px; min-width: 0; }
+.din-filter-cat { flex: 0 1 220px; min-width: 160px; }
+@media (max-width: 560px) { .din-filter-cat, .din-search { flex: 1 1 100%; } }
+.din-day { padding: 6px 14px 4px; }
+.din-day-head { display: flex; justify-content: space-between; padding: 8px 4px 6px; font-size: .78rem; font-weight: 700; color: var(--text-3); text-transform: uppercase; letter-spacing: .04em; border-bottom: 1px solid var(--border); }
+.din-meta { gap: 6px; margin-top: 2px; }
+.din-neg { color: var(--success); }
+.din-adj .strong.ellipsis { font-style: italic; }
+.din-adj-tile { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0; border: 1.5px dashed var(--primary); color: var(--primary); }
+.din-amount-input { display: flex; align-items: center; gap: 8px; }
+.din-amount-input > :last-child { flex: 1; }
+.din-sign { font-size: 1.4rem; font-weight: 800; width: 22px; text-align: center; color: var(--danger); }
+.din-sign.neg { color: var(--success); }
+
+.din-catchips { display: flex; flex-wrap: wrap; gap: 6px; }
+.din-catchip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface); font-size: .84rem; font-weight: 600; color: var(--text-2); cursor: pointer; white-space: nowrap; transition: all var(--t); }
+.din-catchip:hover { border-color: var(--text-3); }
+.din-catchip.on { color: #fff; }
+
+/* Categorías */
+.din-order { gap: 0; }
+.din-swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+.din-swatch { width: 32px; height: 32px; border-radius: 10px; border: 2px solid transparent; cursor: pointer; display: grid; place-items: center; color: #fff; }
+.din-swatch.on { border-color: var(--text); }
+.din-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 6px; }
+.din-icon { height: 42px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text-2); display: grid; place-items: center; cursor: pointer; transition: all var(--t); }
+.din-icon:hover { border-color: var(--text-3); color: var(--text); }
+.din-icon.on { color: #fff; }

@@ -1,0 +1,53 @@
+/* Módulo Coche */
+.coche-sub { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.coche-plate { display: inline-flex; align-items: center; height: 24px; padding: 0 9px 0 18px; border: 1.5px solid var(--text-2); border-radius: 6px; font-weight: 750; font-size: .8rem; letter-spacing: .08em; color: var(--text); background: var(--surface); position: relative; overflow: hidden; font-variant-numeric: tabular-nums; }
+.coche-plate::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background: var(--info); }
+.coche-h { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--text-2); font-weight: 700; }
+.coche-unit { font-size: .55em; font-weight: 650; color: var(--text-3); letter-spacing: 0; }
+
+.coche-stats { display: grid; gap: 18px 16px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.coche-stats .stat .val { font-size: 1.45rem; }
+
+/* Próximos avisos */
+.coche-alerts { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
+.coche-alert { --tone: var(--info); display: flex; align-items: center; gap: 14px; text-align: left; width: 100%; padding: 14px 16px; border-radius: var(--radius); border: 1px solid color-mix(in srgb, var(--tone) 30%, var(--border)); border-left: 5px solid var(--tone); background: color-mix(in srgb, var(--tone) 9%, var(--surface)); color: var(--text); cursor: pointer; transition: transform var(--t), box-shadow var(--t); font: inherit; }
+.coche-alert:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+.coche-alert-ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0; background: color-mix(in srgb, var(--tone) 18%, transparent); color: var(--tone); }
+.coche-alert-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.coche-alert-text { font-weight: 650; line-height: 1.3; }
+.coche-alert-sub { font-size: .8rem; color: var(--text-2); }
+.coche-alert-count { display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0; line-height: 1; color: var(--tone); }
+.coche-alert-count b { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.coche-alert-count span { font-size: .72rem; font-weight: 650; margin-top: 3px; }
+
+/* Gráficos */
+.coche-charts { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+.coche-chart { height: 240px; margin: 0 -4px; }
+
+/* Repostajes */
+.coche-table tr.clickable { cursor: pointer; }
+.coche-table td { white-space: nowrap; }
+.coche-mlist { padding: 4px 10px; }
+.coche-mright { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex-shrink: 0; }
+.coche-total { font-size: 1.15rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+.coche-note { display: flex; gap: 9px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--info) 10%, transparent); color: var(--text-2); font-size: .85rem; }
+.coche-note svg { color: var(--info); flex-shrink: 0; margin-top: 2px; }
+.coche-note a { color: var(--primary); font-weight: 650; }
+
+/* Mantenimiento y papeles */
+.coche-next { margin-top: 6px; gap: 6px; }
+.coche-section { display: flex; flex-direction: column; gap: 12px; padding-top: 14px; border-top: 1px solid var(--border); }
+.coche-section h4 { font-size: .9rem; color: var(--text-2); }
+.coche-section h4 svg { color: var(--primary); }
+.coche-policy { border-top: 4px solid var(--tone); }
+.coche-policy-due { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); }
+
+@media (max-width: 760px) {
+  .coche-alerts { grid-template-columns: 1fr; }
+  .coche-charts { grid-template-columns: 1fr; }
+  .coche-alert { padding: 12px 13px; gap: 11px; }
+  .coche-alert-count b { font-size: 1.4rem; }
+  .coche-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .coche-stats .stat .val { font-size: 1.25rem; }
+  .coche-chart { height: 210px; }
+}

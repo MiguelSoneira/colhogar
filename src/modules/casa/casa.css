@@ -1,0 +1,70 @@
+/* Módulo Casa */
+
+/* Selector de listas */
+.casa-lists { display: flex; align-items: center; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
+.casa-lists .chip { flex-shrink: 0; }
+.casa-lists .chip .casa-count { font-size: .72rem; font-weight: 700; opacity: .75; }
+
+/* Añadir rápido con autocompletado */
+.casa-quick { position: relative; }
+.casa-quick .input { height: 50px; font-size: 1rem; border-radius: 14px; padding-right: 54px; }
+.casa-quick .input-group > svg { left: 15px; }
+.casa-quick .input-group > .input { padding-left: 44px; }
+.casa-quick-go { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); }
+.casa-suggest { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 30; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-lg); padding: 6px; max-height: 320px; overflow-y: auto; }
+.casa-suggest button { display: flex; align-items: center; gap: 10px; width: 100%; border: none; background: none; padding: 9px 10px; border-radius: 10px; cursor: pointer; text-align: left; color: var(--text); }
+.casa-suggest button.on, .casa-suggest button:hover { background: var(--surface-2); }
+.casa-suggest .emo { font-size: 1.15rem; width: 26px; text-align: center; flex-shrink: 0; }
+.casa-preview { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; font-size: .82rem; color: var(--text-2); }
+
+/* Resumen de la lista */
+.casa-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 560px) { .casa-summary .stat .val { font-size: 1.25rem; } }
+
+/* Grupos por categoría */
+.casa-group-head { display: flex; align-items: center; gap: 8px; padding: 14px 4px 4px; font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--text-3); }
+.casa-group-head:first-child { padding-top: 0; }
+.casa-group-head .emo { font-size: 1rem; }
+
+/* Artículo */
+.casa-item { display: flex; align-items: center; gap: 12px; padding: 10px 4px; border-bottom: 1px solid var(--border); min-width: 0; }
+.casa-item:last-child { border-bottom: none; }
+.casa-item-main { flex: 1; min-width: 0; cursor: pointer; display: flex; flex-direction: column; gap: 2px; }
+.casa-item-name { font-weight: 600; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.casa-item-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: .8rem; color: var(--text-3); }
+.casa-item-side { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.casa-item.done .casa-item-name { text-decoration: line-through; color: var(--text-3); font-weight: 500; }
+.casa-item.done { opacity: .78; }
+
+/* Casilla grande */
+.casa-check { width: 32px; height: 32px; flex-shrink: 0; border-radius: 10px; border: 2px solid var(--surface-3); background: var(--surface); display: grid; place-items: center; cursor: pointer; padding: 0; color: #fff; transition: background var(--t), border-color var(--t), transform var(--t); }
+.casa-check:hover { border-color: var(--primary); }
+.casa-check:active { transform: scale(.92); }
+.casa-check.on { border-color: transparent; }
+.casa-check.round { border-radius: 50%; width: 28px; height: 28px; }
+.casa-check.round.on { background: var(--success); }
+
+/* Tareas */
+.casa-two { display: grid; gap: 16px; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; }
+@media (max-width: 1100px) { .casa-two { grid-template-columns: minmax(0, 1fr); } }
+.casa-due-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 4px 4px; font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--text-3); }
+.casa-due-head:first-child { padding-top: 0; }
+.casa-due-head.bad { color: var(--danger); }
+.casa-due-head.warn { color: var(--warning); }
+.casa-score { display: flex; align-items: center; gap: 12px; }
+.casa-score-bar { flex: 1; height: 10px; border-radius: 99px; background: var(--surface-2); overflow: hidden; display: flex; }
+.casa-score-bar > div { height: 100%; transition: width .4s ease; }
+.casa-score-side { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.casa-score-side b { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+
+/* Despensa */
+.casa-stepper { display: inline-flex; align-items: center; gap: 2px; background: var(--surface-2); border-radius: 12px; padding: 3px; flex-shrink: 0; }
+.casa-stepper button { width: 32px; height: 32px; border: none; border-radius: 9px; background: transparent; color: var(--text); cursor: pointer; display: grid; place-items: center; }
+.casa-stepper button:hover { background: var(--surface); }
+.casa-stepper button:disabled { opacity: .35; cursor: not-allowed; }
+.casa-stepper .q { min-width: 62px; text-align: center; font-weight: 700; font-size: .88rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.casa-loc-count { font-size: .8rem; color: var(--text-3); font-weight: 600; }
+@media (max-width: 560px) {
+  .casa-stepper .q { min-width: 50px; font-size: .82rem; }
+  .casa-stepper button { width: 28px; height: 30px; }
+}

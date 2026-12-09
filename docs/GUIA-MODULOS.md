@@ -1,0 +1,26 @@
+# Guía para construir un módulo de ColHogar
+
+ColHogar es la app privada de una pareja (dos personas, un hogar). React 19 + TypeScript + Vite + React Router 7.
+Datos en Supabase, con un **modo demo** que guarda todo en localStorage para que cualquier pantalla funcione sin servidor.
+
+## Reglas
+
+1. **Solo tocas tu carpeta** `src/modules/<tu-modulo>/`. Nada fuera de ella: ni `src/lib`, ni `src/ui`, ni `src/shell`, ni `package.json`, ni la base. Si te falta algo común, haz tu propia versión dentro de tu carpeta.
+2. **No escribas SQL ni cambies la base.** El esquema ya está decidido: `src/lib/types.ts` tiene una interfaz por tabla, y esa es la verdad. Los comentarios de ese fichero dicen qué hacen los disparadores (avisos automáticos, recordatorios, etc.).
+3. **Datos solo con `api`** (`src/lib/api.ts`): `api.list(tabla, { where: [['campo','eq',valor]], order: [['campo','desc']], limit })`, `api.get`, `api.insert`, `api.insertMany`, `api.update(tabla, id, patch)`, `api.updateWhere`, `api.upsert(tabla, filas, 'col1,col2')`, `api.remove`, `api.removeWhere`. Operadores: eq, neq, in, gte, lte, gt, lt, ilike, is (null). Sin joins: carga varias tablas y cruza en el cliente.
+   - Hooks: `useList(tabla, opts, deps)` → `{ data, loading, reload }` (se recarga sola si la tabla cambia); `useLoad(fn, deps, [tablas a vigilar])` para cargas compuestas.
+   - `household_id` lo pone la base sola: **no lo mandes**. Los campos `created_by / added_by / user_id / filled_by / done_by` tienen por defecto el usuario actual; mándalos solo si es otra persona.
+   - Manda siempre los campos obligatorios sin valor por defecto (mira `types.ts`).
+4. **Sesión** (`src/lib/session.tsx`): `const s = useSession()` → `s.uid` (yo), `s.me`, `s.partner` (puede ser null si aún no se ha unido), `s.profiles`, `s.household`, `s.name(id)` (null → «Los dos»), `s.color(id)`, `s.person(id)`, `s.mode` ('demo' | 'supabase').
+5. **Interfaz solo con el kit** (`src/ui/index.tsx`): `Page` (con `tabs` para subpestañas por ruta), `Card`, `Button`, `IconButton`, `Fab`, `Field`, `Input`, `Textarea`, `Select`, `Switch`, `Segmented`, `Tabs`, `Chip`, `PersonPicker`, `Badge`, `Dot`, `Avatar`, `Stat`, `Progress`, `IconTile`, `Empty`, `Loading`, `Stars`, `Sheet` (panel lateral en escritorio, hoja inferior en móvil: **todos los formularios y fichas van en un Sheet**), `toast()`, `confirmar()` (siempre antes de borrar), `intenta(fn, 'Guardado')` (envuelve guardados y muestra errores), `Attachments` (fotos, notas de voz y archivos de cualquier cosa: `<Attachments entityType="recuerdo" entityId={id} />`).
+   - Clases CSS ya disponibles (`src/index.css`, `src/ui/ui.css`): `stack`, `stack-sm`, `stack-lg`, `row`, `row-wrap`, `between`, `grow`, `grid-2`, `grid-3`, `grid-4`, `form-grid` (+ `full`), `list`, `list-item`, `clickable`, `table-wrap`, `table`, `muted`, `faint`, `small`, `tiny`, `num`, `strong`, `ellipsis`, `hide-mobile`, `only-mobile`.
+   - Colores **solo con variables**: `--bg --surface --surface-2 --surface-3 --border --text --text-2 --text-3 --primary --primary-strong --primary-contrast --primary-soft --accent --accent-soft --danger --warning --success --info`. Hay 5 paletas con modo claro y oscuro: nada de colores fijos salvo los de personas/categorías que vienen de datos. Para gráficos (recharts) usa `var(--primary)`, `var(--accent)`, `s.color(uid)`, colores de categoría.
+   - Si necesitas CSS propio: un fichero `src/modules/<m>/<m>.css` con clases prefijadas (`.cal-…`, `.gym-…`).
+   - Iconos: `lucide-react`. Fechas: `date-fns` con `es`, y los ayudantes de `src/lib/format.ts` (`eur`, `eur0`, `num`, `fecha`, `fechaA`, `fechaLarga`, `hora`, `mes`, `cuando`, `hace`, `daysUntil`, `todayStr`, `addDaysStr`, `toDateStr`, `cap`). Gráficos: `recharts`.
+6. **Rutas**: tu `index.tsx` exporta por defecto un componente que monta `<Routes>` relativas (la app lo cuelga en `/<modulo>/*`). Enlaces internos con rutas absolutas (`/casa/despensa`). Lee `?id=` o `?fecha=` de la URL cuando la tabla de avisos enlace ahí.
+7. **Modo demo**: rellena `src/modules/<m>/demo.ts` con datos de ejemplo realistas (unas semanas de historia, para que los gráficos y listas se vean vivos). Recibe `ctx` con `h` (hogar), `me`, `partner`, `day(n)` (fecha a n días de hoy), `now()`, `id()` y `store` (lo ya sembrado: categorías de gasto y de evento, lista de la compra, tareas de limpieza, festivos). Devuelve `{ tabla: filas[] }` con todas las columnas que la tabla necesite (usa `ctx.id()` para los id).
+8. **Calidad**: castellano de España, frases cortas, tuteo. Que se vea **muy cuidado** en escritorio y en móvil (375 px): jerarquía clara, estados vacíos con `Empty` y una acción, botones de acción principales visibles, nada de pantallas en blanco. Sin textos explicativos fijos largos: la interfaz se entiende sola.
+9. **Comprueba** con `npx tsc -p tsconfig.app.json --noEmit` hasta que **tu carpeta** no dé errores (otros módulos pueden estar a medias a la vez: ignora sus errores). No arranques servidores ni navegadores: la revisión visual la hace quien coordina. No instales paquetes.
+10. Al terminar, responde en corto: qué pantallas hay, qué hace cada una, y lo que haya quedado fuera o dudoso.
+
+Mira `src/shell/Ajustes.tsx` como ejemplo de estilo.
