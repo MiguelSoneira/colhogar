@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   CalendarDays, Bell, ShoppingBasket, Sparkles, Palmtree, Wallet, Scale, UtensilsCrossed, Briefcase, Clapperboard, ChevronRight, Cake, Dumbbell, Brush,
@@ -120,7 +121,7 @@ export default function Inicio() {
       )}
 
       <div className="home-grid">
-        <Card title="Hoy" icon={CalendarDays} action={<Button size="sm" variant="ghost" onClick={() => nav('/calendario')}>Calendario</Button>} className="span-2">
+        <Card title="Hoy" icon={CalendarDays} style={{ '--sec': '#6366f1' } as CSSProperties} action={<Button size="sm" variant="ghost" onClick={() => nav('/calendario')}>Calendario</Button>} className="span-2">
           <div className="stack">
             {people.length > 0 && (
               <div className="row-wrap">
@@ -151,7 +152,7 @@ export default function Inicio() {
           </div>
         </Card>
 
-        <Card title="Próximos días" icon={Cake}>
+        <Card title="Próximos días" icon={Cake} style={{ '--sec': '#ec4899' } as CSSProperties}>
           {nextEvents.length === 0 && holidaysSoon.length === 0 ? <p className="muted small">Sin planes a la vista.</p> : (
             <div className="list">
               {nextEvents.map(({ e, date }) => (
@@ -169,7 +170,7 @@ export default function Inicio() {
           )}
         </Card>
 
-        <Card title="Vacaciones" icon={Palmtree} onClick={() => nav('/calendario/vacaciones')}>
+        <Card title="Vacaciones" icon={Palmtree} style={{ '--sec': '#f59e0b' } as CSSProperties} onClick={() => nav('/calendario/vacaciones')}>
           <div className="stack">
             {people.map((p) => {
               const a = d.allow.find((x) => x.user_id === p.id)
@@ -188,7 +189,7 @@ export default function Inicio() {
           </div>
         </Card>
 
-        <Card title="La compra" icon={ShoppingBasket} onClick={() => nav('/casa')}>
+        <Card title="La compra" icon={ShoppingBasket} style={{ '--sec': '#14b8a6' } as CSSProperties} onClick={() => nav('/casa')}>
           {d.items.length === 0 ? <p className="muted small">La lista está vacía.</p> : (
             <div className="stack-sm">
               <div className="stat"><span className="val">{d.items.length}</span><span className="sub">cosas por comprar</span></div>
@@ -197,7 +198,7 @@ export default function Inicio() {
           )}
         </Card>
 
-        <Card title="Casa" icon={Brush} onClick={() => nav('/casa/tareas')}>
+        <Card title="Casa" icon={Brush} style={{ '--sec': '#06b6d4' } as CSSProperties} onClick={() => nav('/casa/tareas')}>
           {choresDue.length === 0 ? <p className="muted small">Todo al día ✨</p> : (
             <div className="list">
               {choresDue.slice(0, 4).map((c) => (
@@ -207,11 +208,11 @@ export default function Inicio() {
           )}
         </Card>
 
-        <Card title="Este mes" icon={Wallet} onClick={() => nav('/dinero')}>
+        <Card title="Este mes" icon={Wallet} style={{ '--sec': '#10b981' } as CSSProperties} onClick={() => nav('/dinero')}>
           <div className="stat"><span className="val">{eur0(spent)}</span><span className="sub">gastado en {fecha(today).split(' ')[1]} · {d.expenses.length} movimientos</span></div>
         </Card>
 
-        <Card title="Tú" icon={Scale} onClick={() => nav('/salud/cuerpo')}>
+        <Card title="Tú" icon={Scale} style={{ '--sec': '#8b5cf6' } as CSSProperties} onClick={() => nav('/salud/cuerpo')}>
           <div className="row" style={{ gap: 24 }}>
             <div className="stat"><span className="val">{w0 ? num(w0, 1) : '—'}<span className="small muted"> kg</span></span>
               <span className="sub">{w0 && wPrev ? `${w0 - wPrev > 0 ? '+' : ''}${num(w0 - wPrev, 1)} kg en 7 días` : 'Registra tu peso'}</span></div>
@@ -220,7 +221,7 @@ export default function Inicio() {
         </Card>
 
         {s.me?.works_office && (
-          <Card title="Oficina esta semana" icon={Briefcase} onClick={() => nav('/calendario/oficina')}>
+          <Card title="Oficina esta semana" icon={Briefcase} style={{ '--sec': '#0ea5e9' } as CSSProperties} onClick={() => nav('/calendario/oficina')}>
             <div className="week-office">
               {Array.from({ length: 7 }, (_, i) => addDaysStr(today, i)).filter((x) => { const w = new Date(x + 'T12:00:00').getDay(); return w !== 0 && w !== 6 }).map((x) => (
                 <div key={x} className="wo-day">

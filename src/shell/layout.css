@@ -5,9 +5,12 @@
 .brand-mark { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; font-size: 1.3rem; font-weight: 800; color: var(--primary-contrast); background: linear-gradient(135deg, var(--primary), var(--accent)); box-shadow: 0 4px 14px color-mix(in srgb, var(--primary) 35%, transparent); }
 .brand-name { font-weight: 800; font-size: 1.12rem; letter-spacing: -0.02em; }
 .side-nav { display: flex; flex-direction: column; gap: 2px; flex: 1; overflow-y: auto; }
-.side-nav a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; color: var(--text-2); font-weight: 600; font-size: .93rem; transition: background var(--t), color var(--t); }
+.side-nav a { display: flex; align-items: center; gap: 11px; padding: 6px 10px; border-radius: 12px; color: var(--text-2); font-weight: 600; font-size: .93rem; transition: background var(--t), color var(--t); }
 .side-nav a:hover { background: var(--surface-2); color: var(--text); }
-.side-nav a.on { background: var(--primary-soft); color: var(--primary); }
+.side-nav a.on { background: color-mix(in srgb, var(--c) 13%, var(--surface)); color: var(--text); }
+.nav-ico { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; flex: none; color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); transition: background var(--t), color var(--t); }
+.nav-ico.lg { width: 46px; height: 46px; border-radius: 14px; }
+.side-nav a.on .nav-ico { background: var(--c); color: #fff; box-shadow: 0 4px 12px color-mix(in srgb, var(--c) 40%, transparent); }
 .side-foot { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--border); padding-top: 12px; }
 .bell-btn { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; border: none; background: none; color: var(--text-2); font-weight: 600; cursor: pointer; }
 .bell-btn:hover { background: var(--surface-2); }
@@ -23,10 +26,11 @@
 .bell-m .count { position: absolute; top: 2px; right: 0; }
 .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; display: flex; justify-content: space-around; background: color-mix(in srgb, var(--nav) 94%, transparent); backdrop-filter: blur(14px); border-top: 1px solid var(--border); padding: 6px 4px; padding-bottom: max(6px, env(safe-area-inset-bottom)); }
 .bottom-nav a, .bottom-nav button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0; border: none; background: none; color: var(--text-3); font-size: .68rem; font-weight: 650; cursor: pointer; border-radius: 12px; }
-.bottom-nav a.on, .bottom-nav button.on { color: var(--primary); }
+.bottom-nav a.on { color: var(--c); }
+.bottom-nav button.on { color: var(--primary); }
 .more-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .more-item { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 6px; border-radius: 16px; background: var(--surface-2); border: none; color: var(--text); font-weight: 600; font-size: .8rem; text-align: center; cursor: pointer; }
-.more-item.active { background: var(--primary-soft); color: var(--primary); }
+.more-item.active { background: color-mix(in srgb, var(--c) 14%, var(--surface)); }
 
 .live-pop { position: fixed; z-index: 70; top: 18px; right: 18px; width: min(380px, calc(100vw - 28px)); background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 16px; box-shadow: var(--shadow-lg); padding: 14px; display: flex; gap: 12px; align-items: center; cursor: pointer; animation: slide-left .25s ease; }
 

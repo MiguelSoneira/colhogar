@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import {
   Home, CalendarDays, ShoppingBasket, UtensilsCrossed, Wallet, Car, Clapperboard, Dumbbell, HeartPulse, Settings, Bell, MoreHorizontal, LogOut, Users,
@@ -10,17 +10,17 @@ import { Avatar, Sheet, Button, Badge } from '../ui'
 import { hace } from '../lib/format'
 import './layout.css'
 
-export const NAV: { to: string; label: string; icon: LucideIcon; end?: boolean; mobile?: boolean }[] = [
-  { to: '/', label: 'Inicio', icon: Home, end: true, mobile: true },
-  { to: '/calendario', label: 'Calendario', icon: CalendarDays, mobile: true },
-  { to: '/casa', label: 'Casa y compra', icon: ShoppingBasket, mobile: true },
-  { to: '/comidas', label: 'Comidas y menús', icon: UtensilsCrossed },
-  { to: '/dinero', label: 'Dinero', icon: Wallet },
-  { to: '/coche', label: 'Coche', icon: Car },
-  { to: '/ocio', label: 'Ocio y recuerdos', icon: Clapperboard, mobile: true },
-  { to: '/gimnasio', label: 'Gimnasio', icon: Dumbbell },
-  { to: '/salud', label: 'Alimentación y cuerpo', icon: HeartPulse },
-  { to: '/ajustes', label: 'Ajustes', icon: Settings },
+export const NAV: { to: string; label: string; icon: LucideIcon; end?: boolean; mobile?: boolean; color: string }[] = [
+  { to: '/', label: 'Inicio', icon: Home, end: true, mobile: true , color: '#4f46e5' },
+  { to: '/calendario', label: 'Calendario', icon: CalendarDays, mobile: true , color: '#6366f1' },
+  { to: '/casa', label: 'Casa y compra', icon: ShoppingBasket, mobile: true , color: '#14b8a6' },
+  { to: '/comidas', label: 'Comidas y menús', icon: UtensilsCrossed , color: '#f97316' },
+  { to: '/dinero', label: 'Dinero', icon: Wallet , color: '#10b981' },
+  { to: '/coche', label: 'Coche', icon: Car , color: '#0ea5e9' },
+  { to: '/ocio', label: 'Ocio y recuerdos', icon: Clapperboard, mobile: true , color: '#ec4899' },
+  { to: '/gimnasio', label: 'Gimnasio', icon: Dumbbell , color: '#ef4444' },
+  { to: '/salud', label: 'Alimentación y cuerpo', icon: HeartPulse , color: '#8b5cf6' },
+  { to: '/ajustes', label: 'Ajustes', icon: Settings , color: '#64748b' },
 ]
 
 function Notifications({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -86,6 +86,8 @@ export function Layout({ children }: { children: ReactNode }) {
   const { data: notifs } = useList('notifications', { where: [['read_at', 'is', null]] })
   const unread = notifs.filter((n) => !n.to_user || n.to_user === s.uid).length
   useEffect(() => { setMore(false); window.scrollTo(0, 0) }, [loc.pathname])
+  const sec = NAV.filter((n) => n.to !== '/').find((n) => loc.pathname.startsWith(n.to))?.color ?? NAV[0].color
+  const tint = (c: string) => ({ '--c': c } as CSSProperties)
 
   return (
     <div className="shell">
@@ -93,8 +95,8 @@ export function Layout({ children }: { children: ReactNode }) {
         <div className="brand"><span className="brand-mark">⌂</span><div><div className="brand-name">ColHogar</div><div className="tiny faint">{s.household?.name}</div></div></div>
         <nav className="side-nav">
           {NAV.map((n) => (
-            <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => (isActive ? 'on' : '')}>
-              <n.icon size={19} /><span>{n.label}</span>
+            <NavLink key={n.to} to={n.to} end={n.end} style={tint(n.color)} className={({ isActive }) => (isActive ? 'on' : '')}>
+              <span className="nav-ico"><n.icon size={17} /></span><span>{n.label}</span>
             </NavLink>
           ))}
         </nav>
@@ -118,18 +120,18 @@ export function Layout({ children }: { children: ReactNode }) {
 
       {s.mode === 'demo' && <div className="demo-bar">Modo demo · estás como <b>{s.me?.display_name}</b> · <button onClick={s.switchDemoUser}>cambiar a {s.partner?.display_name}</button></div>}
 
-      <main className="main">{children}</main>
+      <main className="main" style={{ '--sec': sec } as CSSProperties}>{children}</main>
 
       <nav className="bottom-nav only-mobile">
         {NAV.filter((n) => n.mobile).map((n) => (
-          <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => (isActive ? 'on' : '')}><n.icon size={22} /><span>{n.label.split(' ')[0]}</span></NavLink>
+          <NavLink key={n.to} to={n.to} end={n.end} style={tint(n.color)} className={({ isActive }) => (isActive ? 'on' : '')}><n.icon size={22} /><span>{n.label.split(' ')[0]}</span></NavLink>
         ))}
         <button className={more ? 'on' : ''} onClick={() => setMore(true)}><MoreHorizontal size={22} /><span>Más</span></button>
       </nav>
 
       <Sheet open={more} onClose={() => setMore(false)} title="Todo">
         <div className="more-grid">
-          {NAV.map((n) => <NavLink key={n.to} to={n.to} end={n.end} className="more-item"><n.icon size={24} /><span>{n.label}</span></NavLink>)}
+          {NAV.map((n) => <NavLink key={n.to} to={n.to} end={n.end} style={tint(n.color)} className="more-item"><span className="nav-ico lg"><n.icon size={22} /></span><span>{n.label}</span></NavLink>)}
           <button className="more-item" onClick={s.signOut}><LogOut size={24} /><span>Salir</span></button>
         </div>
       </Sheet>

@@ -1,6 +1,8 @@
 /* ───────── Componentes base ───────── */
 .page { max-width: 1180px; margin: 0 auto; padding: 28px 32px 120px; display: flex; flex-direction: column; gap: 20px; animation: fade-in .25s ease; }
 .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.page-head h1 { position: relative; padding-left: 16px; }
+.page-head h1::before { content: ''; position: absolute; left: 0; top: .18em; bottom: .18em; width: 5px; border-radius: 4px; background: linear-gradient(180deg, var(--sec, var(--primary)), color-mix(in srgb, var(--sec, var(--primary)) 45%, var(--accent))); }
 .page-head .sub { color: var(--text-2); margin-top: 4px; }
 .page-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 @media (max-width: 760px) { .page { padding: 18px 14px 110px; gap: 16px; } h1 { font-size: 1.4rem; } }
@@ -13,7 +15,8 @@
 .card.clickable:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); border-color: var(--primary-soft); }
 .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
 .card-head h3 { display: flex; align-items: center; gap: 8px; }
-.card-head h3 svg { color: var(--primary); }
+.card-head h3 svg { color: var(--sec, var(--primary)); box-sizing: content-box; padding: 6px; border-radius: 9px; background: color-mix(in srgb, var(--sec, var(--primary)) 14%, transparent); }
+.card-head h3 { gap: 10px; }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 40px; padding: 0 16px; border-radius: 12px; border: 1px solid transparent; background: var(--surface-2); color: var(--text); font-weight: 600; font-size: .92rem; cursor: pointer; transition: background var(--t), transform var(--t), border-color var(--t), box-shadow var(--t); white-space: nowrap; user-select: none; }
 .btn:hover { background: var(--surface-3); }
@@ -61,7 +64,7 @@
 
 .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); overflow-x: auto; }
 .tabs a, .tabs button { padding: 10px 14px; font-weight: 600; color: var(--text-2); border: none; background: none; border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 7px; font-size: .92rem; }
-.tabs a.on, .tabs button.on { color: var(--primary); border-bottom-color: var(--primary); }
+.tabs a.on, .tabs button.on { color: var(--sec, var(--primary)); border-bottom-color: var(--sec, var(--primary)); }
 
 .badge { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 99px; font-size: .74rem; font-weight: 650; background: var(--surface-2); color: var(--text-2); white-space: nowrap; }
 .badge .dot { width: 7px; height: 7px; border-radius: 50%; }
@@ -142,3 +145,7 @@
 .rec-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--danger); animation: fade-in .8s ease infinite alternate; }
 .lightbox { position: fixed; inset: 0; z-index: 95; background: rgb(0 0 0 / .88); display: grid; place-items: center; padding: 20px; cursor: zoom-out; animation: fade-in .15s; }
 .lightbox img { max-width: 100%; max-height: 100%; border-radius: 10px; }
+
+/* Cada apartado con su color: botón principal y botón flotante */
+.main .page-actions .btn.primary, .main .fab { background: var(--sec, var(--primary)); color: #fff; box-shadow: 0 6px 18px color-mix(in srgb, var(--sec, var(--primary)) 35%, transparent); }
+.main .page-actions .btn.primary:hover { background: color-mix(in srgb, var(--sec, var(--primary)) 85%, #000); }
