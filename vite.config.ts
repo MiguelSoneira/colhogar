@@ -2,8 +2,8 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
-export default defineConfig(({ command }) => ({
-  base: command === 'build' ? '/colhogar/' : '/',
+export default defineConfig(() => ({
+  base: process.env.BASE_PATH || '/',
   plugins: [
     react(),
     VitePWA({

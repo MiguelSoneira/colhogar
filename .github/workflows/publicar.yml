@@ -22,6 +22,7 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
+          BASE_PATH: /colhogar/
           VITE_SUPABASE_URL: https://pdyfirrfpnutpwbypspg.supabase.co
           VITE_SUPABASE_KEY: sb_publishable_Yvk2p4g76J7VEAbbTUyMbA_NzHcLwY3
       - run: cp dist/index.html dist/404.html
